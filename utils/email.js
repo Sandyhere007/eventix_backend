@@ -30,12 +30,10 @@ const sendBookingEmail = async (userEmail, userName, eventTitle) => {
     }
 };
 
-const sendOTPEmail = async (userEmail, otp, type) => {
+const sendOTPEmail = async (userEmail, otp) => {
     try {
-        const title = type === 'account_verification' ? 'Verify your eventix Account' : 'eventix Booking Verification';
-        const msg = type === 'account_verification'
-            ? 'Please use the following OTP to verify your new eventix account.'
-            : 'Please use the following OTP to verify and confirm your event booking.';
+        const title = 'eventix Booking Verification';
+        const msg = 'Please use the following OTP to verify and confirm your event booking.';
 
         const mailOptions = {
             from: process.env.EMAIL_USER,
@@ -53,7 +51,7 @@ const sendOTPEmail = async (userEmail, otp, type) => {
             `
         };
         await transporter.sendMail(mailOptions);
-        console.log(`OTP sent to ${userEmail} for ${type}`);
+        console.log(`Booking OTP sent to ${userEmail}`);
     } catch (error) {
         console.error('Error sending OTP email:', error);
     }
